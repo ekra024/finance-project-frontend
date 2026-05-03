@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { FiLogOut, FiTrendingUp, FiTrendingDown, FiDollarSign } from 'react-icons/fi';
 import api from '../services/api';
+import Swal from 'sweetalert2';
 
 export default function Dashboard() {
     const { currentUser, logout } = useAuth();
@@ -46,13 +47,47 @@ export default function Dashboard() {
     const handleTransaction = async (e) => {
         e.preventDefault();
         if (!amount || isNaN(amount) || amount <= 0) return;
+
+        if(type === 'withdraw' && Number(amount) > balanceInfo.balance){
+            Swal.fire({
+                icon: 'error',
+                title: 'Insufficient Balance',
+                text: 'You do not have enough funds to make this withdrawal.',
+                confirmButtonColor: '#8b5cf6'
+            });
+            return;
+        }
+
         setLoading(true);
         try {
             await api.post('/transactions', { type, amount: Number(amount) });
             setAmount('');
             fetchData(); // refresh data
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: `Successfully ${type === 'add' ? 'added' : 'withdrawn'} $${amount}`,
+                timer: 1500,
+                showConfirmButton: false
+            });
         } catch (error) {
             console.error('Transaction error', error);
+            if (error.response?.status === 400 && error.response?.data?.message === 'Insufficient balance') {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Insufficient Balance',
+                    text: 'You do not have enough funds to make this withdrawal.',
+                    confirmButtonColor: '#8b5cf6'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Transaction Failed',
+                    text: error.response?.data?.message || 'Something went wrong.',
+                    confirmButtonColor: '#8b5cf6'
+                });
+            }
         } finally {
             setLoading(false);
         }

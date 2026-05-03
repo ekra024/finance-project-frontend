@@ -1,16 +1,73 @@
-# React + Vite
+# 💰 Finance Tracker - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to the **Finance Tracker** frontend repository! This is a comprehensive React-based application designed to help users track their income, expenses, and overall financial health.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Live Links
 
-## React Compiler
+> [!IMPORTANT]  
+> 🔗 **Frontend Live App:** [https://finance-tracker-22da0.web.app/](https://finance-tracker-22da0.web.app/)
+> 
+> 🔗 **Backend API Live URL:** [https://backend-sigma-flame-93.vercel.app/](https://backend-sigma-flame-93.vercel.app/)
+>
+> *(The backend link is required for the frontend to communicate with the database and authentication services)*
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Secure Authentication:** Powered by Firebase Auth.
+- **Dashboard Overview:** Visual representation of total income, expenses, and current balance.
+- **Transaction Management:** Add, withdraw, and track your financial transactions.
+- **Real-time Updates:** Seamlessly interacts with the backend for real-time balance calculations.
+- **Modern UI/UX:** Clean, intuitive, and responsive design with SweetAlert2 notifications.
+
+## 🛠️ Technology Stack
+
+- **React:** Frontend library (Vite)
+- **Firebase:** Authentication & Hosting
+- **Axios:** API communication
+- **React Router:** Navigation
+- **SweetAlert2:** Beautiful popups and alerts
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd frontend
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables:**
+   Create a `.env.local` file in the `frontend` root directory and add your Firebase and API configuration:
+   ```env
+   VITE_apiKey="your_api_key"
+   VITE_authDomain="your_auth_domain"
+   VITE_projectId="your_project_id"
+   VITE_storageBucket="your_storage_bucket"
+   VITE_messagingSenderId="your_messaging_sender_id"
+   VITE_appId="your_app_id"
+   VITE_API_URL="https://backend-sigma-flame-93.vercel.app/api"
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+## 📂 Folder Structure
+
+- `/src/components` - Reusable UI components
+- `/src/pages` - Main application pages (Dashboard, Login, Register)
+- `/src/context` - React Context for state management (AuthContext)
+- `/src/services` - API service configuration (Axios interceptors)
+- `/src/config` - Firebase and other configurations
+
+---
+Built with ❤️ for better financial management!
