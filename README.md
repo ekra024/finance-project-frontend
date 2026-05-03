@@ -7,9 +7,9 @@ Welcome to the **Finance Tracker** frontend repository! This is a comprehensive 
 ## 🚀 Live Links
 
 > [!IMPORTANT]  
-> 🔗 **Frontend Live App:** [https://finance-tracker-22da0.web.app/](https://finance-tracker-22da0.web.app/)
+> 🔗 **Project Live Link:** [https://finance-tracker-22da0.web.app/](https://finance-tracker-22da0.web.app/)
 > 
-> 🔗 **Backend API Live URL:** [https://backend-sigma-flame-93.vercel.app/](https://backend-sigma-flame-93.vercel.app/)
+> 🔗 **Backend Github Link:** [https://github.com/ekra024/finance-project-backend](https://github.com/ekra024/finance-project-backend)
 >
 > *(The backend link is required for the frontend to communicate with the database and authentication services)*
 
