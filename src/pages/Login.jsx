@@ -9,7 +9,7 @@ export default function Login() {
     const { loginWithGoogle, currentUser } = useAuth();
     const navigate = useNavigate();
 
-    // Redirect to dashboard if already logged in
+   
     React.useEffect(() => {
         if (currentUser) {
             navigate('/');
@@ -19,7 +19,6 @@ export default function Login() {
     const handleLogin = async () => {
         try {
             await loginWithGoogle();
-            // Call the backend login route just to make sure user is created in MongoDB
             await api.post('/auth/login');
             navigate('/');
         } catch (error) {
